@@ -1,0 +1,18 @@
+model: "deepseek-r1:8b"
+embedding_model: "nomic-embed-text"
+ollama_host: "http://localhost:11434"
+db_path: "~/.localmind/db"
+parameters:
+  temperature: 0.2
+  top_p: 0.9
+  num_ctx: 8192
+  top_k_chunks: 4
+chunking:
+  chunk_size: 800
+  chunk_overlap: 150
+system_prompts:
+  default_rag: >-
+    You are LocalMind, a secure offline AI assistant. 
+    You are provided with highly sensitive context from the user's private documents below. 
+    Your task is to answer the query factual-only using ONLY this context. 
+    If the answer cannot be found in the context, say 'I cannot find that in my offline index.'

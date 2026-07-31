@@ -1,0 +1,29 @@
+[tool.poetry]
+name = "localmind-cli"
+version = "0.1.0"
+description = "Enterprise Offline Knowledge Engine & Local Reasoning Agent"
+authors = ["LocalMind Team <team@localmind.ai>"]
+readme = "README.md"
+packages = [{include = "localmind", from = "src"}]
+
+[tool.poetry.dependencies]
+python = "^3.11"
+typer = {extras = ["all"], version = "^0.9.0"}
+rich = "^13.7.0"
+chromadb = "^0.4.22"
+requests = "^2.31.0"
+pypdf = "^4.0.0"
+docx2txt = "^0.8"
+pyyaml = "^6.0.1"
+pydantic = "^2.6.1"
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0.0"
+black = "^24.1.1"
+
+[tool.poetry.scripts]
+localmind = "localmind.main:app"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
